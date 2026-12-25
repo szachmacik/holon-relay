@@ -23,7 +23,8 @@ export default async function handler(req, res) {
   ];
 
   const UPS="https://fresh-walleye-84119.upstash.io";
-  const UPT="gQAAAAAAAUiXAAIncDEwMjljNTI2ZGQ5OWQ0OGJlOTFmYWU2YjQ2OGI0NmIyZXAxODQxMTk";
+  const UPT=process.env.UPSTASH_TOKEN||"";
+  if(!UPT&&(p==="/api/beat"||p==="/api/health"))return res.status(503).json({error:"UPSTASH_TOKEN not set"});
 
   if (p==="/api"||p==="/api/"||p==="/") return res.json({service:"holon-relay",targets:TARGETS.map(t=>t.n),endpoints:["/api/beat","/api/health","/api/relay/:name"]});
 
